@@ -13,7 +13,8 @@
  *   1. Answer OPTIONS preflight with 204 and reject anything but POST.
  *   2. Return 200 for honeypot hits so bots cannot tell they were caught.
  *   3. Check the email shape.
- *   4. Insert the address into the subscribers table.
+ *   4. Insert the address into the subscribers table. A new address (not a
+ *      409 repeat) is also emailed to the Embrace inbox via notifyNewEntry.
  *   5. On any database failure, email the signup to the Embrace inbox instead.
  *   6. Send the welcome email whenever the signup was captured either way.
  *
@@ -39,7 +40,7 @@
  * a successful signup into an error.
  */
 
-import { notifySubmission } from '../lib/notify.js'
+import { notifyNewEntry, notifySubmission } from '../lib/notify.js'
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*')
@@ -83,6 +84,7 @@ export default async function handler(req, res) {
 
     if (dbRes.ok || dbRes.status === 409) {
       stored = true
+      if (dbRes.ok) await notifyNewEntry({ type: 'subscriber', data: { email } })
     } else {
       reason = `Supabase responded ${dbRes.status}`
       console.error('Supabase error', dbRes.status, (await dbRes.text()).slice(0, 500))

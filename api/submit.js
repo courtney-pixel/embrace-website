@@ -12,7 +12,8 @@
  *   1. Reject anything that is not a POST, answering OPTIONS preflight with 204.
  *   2. Return 200 for honeypot hits so bots cannot tell they were caught.
  *   3. Validate the form type against REQUIRED_FIELDS and check its fields.
- *   4. Insert the submission into the submissions table.
+ *   4. Insert the submission into the submissions table, then email it to the
+ *      Embrace inbox via notifyNewEntry. A failed email never fails the request.
  *   5. On any database failure, email the submission instead and report 200
  *      with queued: true, so the visitor is not asked to retype it.
  *
@@ -37,7 +38,7 @@
  * function and lose the response body.
  */
 
-import { notifySubmission } from '../lib/notify.js'
+import { notifyNewEntry, notifySubmission } from '../lib/notify.js'
 
 const REQUIRED_FIELDS = {
   advice: ['question'],
@@ -90,7 +91,10 @@ export default async function handler(req, res) {
       body: JSON.stringify({ type, data }),
     })
 
-    if (dbRes.ok) return res.status(200).json({ ok: true })
+    if (dbRes.ok) {
+      await notifyNewEntry({ type, data })
+      return res.status(200).json({ ok: true })
+    }
 
     reason = `Supabase responded ${dbRes.status}`
     console.error('Supabase error', dbRes.status, (await dbRes.text()).slice(0, 500))

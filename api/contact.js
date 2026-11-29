@@ -12,7 +12,9 @@
  *   1. Reject anything that is not a POST.
  *   2. Return 200 for honeypot hits so bots cannot tell they were caught.
  *   3. Require name, email and message, and check the email shape.
- *   4. Insert the message into the submissions table.
+ *   4. Insert the message into the submissions table, then email it to the
+ *      Embrace inbox with reply_to set to the visitor. A failed email never
+ *      fails the request.
  *   5. On any database failure, email the message instead and report 200 with
  *      queued: true, so the visitor is not asked to retype it.
  *
@@ -36,7 +38,7 @@
  * function and lose the response body.
  */
 
-import { notifySubmission } from '../lib/notify.js'
+import { notifyNewEntry, notifySubmission } from '../lib/notify.js'
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -76,7 +78,10 @@ export default async function handler(req, res) {
       body: JSON.stringify({ type: 'contact', data: { name, email, message } }),
     })
 
-    if (dbRes.ok) return res.status(200).json({ ok: true })
+    if (dbRes.ok) {
+      await notifyNewEntry({ type: 'contact', data: { name, email, message } })
+      return res.status(200).json({ ok: true })
+    }
 
     reason = `Supabase responded ${dbRes.status}`
     console.error('Supabase error', dbRes.status, (await dbRes.text()).slice(0, 500))
