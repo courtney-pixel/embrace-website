@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { SHOW } from '../podcast/episodes'
 
 const navLinks = [
   { label: 'About', to: '/about' },
@@ -12,8 +13,8 @@ const navLinks = [
 const socialLinks = [
   { label: 'Instagram', href: 'https://instagram.com/embracethecommunity' },
   { label: 'TikTok', href: 'https://tiktok.com/@embracethecommunity' },
-  { label: 'Spotify', href: '#' },
-  { label: 'Apple Podcasts', href: '#' },
+  { label: 'Spotify', href: SHOW.spotify },
+  { label: 'Apple Podcasts', href: SHOW.apple },
 ]
 
 export default function Footer() {
