@@ -2192,13 +2192,16 @@ body::before {
 .ev-home__h a { color: inherit; font-family: 'Poppins', sans-serif; font-size: .85rem; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
 .ev-home__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
 .ev-home__grid > div { display: flex; }
-.ev-home__card { display: flex; flex-direction: column; width: 100%; background: var(--near-white); border: 1.5px solid rgba(13,0,164,.06); border-radius: 24px; padding: clamp(1.4rem, 2.5vw, 2rem); text-decoration: none; transition: background .2s, transform .2s; }
+.ev-home__card { display: grid; grid-template-rows: 1fr auto; width: 100%; min-height: 280px; background: var(--near-white); border-radius: 22px; text-decoration: none; transition: background .2s, transform .2s;
+  -webkit-mask: radial-gradient(circle 16px at 0 calc(100% - 78px), transparent 15.5px, #000 16px) left / 51% 100% no-repeat, radial-gradient(circle 16px at 100% calc(100% - 78px), transparent 15.5px, #000 16px) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 16px at 0 calc(100% - 78px), transparent 15.5px, #000 16px) left / 51% 100% no-repeat, radial-gradient(circle 16px at 100% calc(100% - 78px), transparent 15.5px, #000 16px) right / 51% 100% no-repeat; }
 .ev-home__card:hover { background: var(--white); transform: translateY(-3px); }
-.ev-home__card h3 { font-family: 'League Spartan', sans-serif; font-weight: 700; font-size: clamp(1.4rem, 2.2vw, 1.8rem); line-height: 1.05; color: var(--blue); margin: 0 0 .6rem; }
-.ev-home__card p { font-family: 'Poppins', sans-serif; font-size: .88rem; line-height: 1.55; color: var(--muted); }
-.ev-home__btn { align-self: flex-start; margin-top: auto; }
-.ev-home__card > :nth-last-child(2) { margin-bottom: 1.4rem; }
-@media (max-width: 900px) { .ev-home__grid { grid-template-columns: 1fr; } }
+.ev-home__main { display: flex; flex-direction: column; padding: clamp(1.4rem, 2.5vw, 2rem) clamp(1.4rem, 2.5vw, 2rem) 1.4rem; }
+.ev-home__dot { width: 10px; height: 10px; border-radius: 50%; margin-bottom: auto; }
+.ev-home__card h3 { font-family: 'League Spartan', sans-serif; font-weight: 700; font-size: clamp(1.4rem, 2.2vw, 1.8rem); line-height: 1.05; color: var(--blue); margin: 1.4rem 0 0; }
+.ev-home__stub { height: 78px; margin: 0 1.2rem; padding: 0 .8rem; border-top: 2.5px dashed rgba(13,0,164,.22); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.ev-home__no { font-family: 'League Spartan', sans-serif; font-weight: 600; font-size: .8rem; letter-spacing: .1em; color: rgba(13,0,164,.45); }
+@media (max-width: 900px) { .ev-home__grid { grid-template-columns: 1fr; } .ev-home__card { min-height: 210px; } }
 
 /* ---- ADVICE: ask us anything chat ---- */
 
