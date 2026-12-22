@@ -1,20 +1,27 @@
 import { useEffect, useState } from 'react'
 import Footer from '../components/Footer'
+import { RECENT_POSTS, shortcodeOf } from '../data/instagramRecent'
 
 const IG_URL = 'https://instagram.com/embracethecommunity'
 const PHONE_POSTS = 9
 const STRIP_POSTS = 6
 
 // Embrace photos that fill the grid while the account has few posts. Real posts
-// always come first, so these drop out on their own as the feed grows.
+// always come first, so these drop out on their own as the feed grows. The
+// "we're so back" photo left this list on 22 Dec 2026, because its real post
+// (DgOk-xWg1wq) is in the snapshot and would otherwise show twice.
 const STAND_INS = [
-  'were-so-back', 'pod-solo', 'flowers', 'tennis', 'studio', 'hanna',
+  'pod-solo', 'flowers', 'tennis', 'studio', 'hanna',
   'words', 'anthony', 'sunset', 'studio-two', 'pink-laptop', 'couch',
 ].map(name => ({ id: `stand-in-${name}`, image: `/connect/${name}.jpg`, permalink: IG_URL }))
 
 function fillTiles(posts) {
-  const tiles = [...posts, ...STAND_INS]
-  // 12 stand-ins cannot fill 15 slots alone, so repeat from the fourth one on,
+  // Live posts first, then the snapshot of real posts the live feed does not
+  // already include, then stand-ins for any slots still empty.
+  const live = new Set(posts.map(p => shortcodeOf(p.permalink)))
+  const recent = RECENT_POSTS.filter(p => !live.has(p.code))
+  const tiles = [...posts, ...recent, ...STAND_INS]
+  // 11 stand-ins cannot fill 15 slots alone, so repeat from the fourth one on,
   // which keeps the repeats out of the phone's first row.
   for (let i = 3; tiles.length < PHONE_POSTS + STRIP_POSTS; i++) {
     const s = STAND_INS[i % STAND_INS.length]
