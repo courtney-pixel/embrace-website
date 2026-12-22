@@ -25,7 +25,7 @@ export const EPISODES = [
     title: 'Navigating adult friendships',
     who: 'with Anthony Phai',
     blurb: "Friendships drift, blow up or just go quiet, and you're left wondering if it was you. Anthony Phai, psychotherapist in training and case leader at Oranga Tamariki, talks through relationship breakdowns, what we owe our friends, second chances, and why open conversations are so important.",
-    short: 'What we owe our friends, second chances, and why so many men keep it to themselves.',
+    short: 'What we owe our friends, second chances, and why open conversations are so important.',
     wide: '/podcast/ep02-wide.jpg',
     square: '/podcast/ep02-sq.jpg',
     alt: 'Anthony Phai recording Episode 2',
