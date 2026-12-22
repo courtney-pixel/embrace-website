@@ -51,7 +51,7 @@ export default function ComingSoon() {
             lineHeight: 1.1,
           }}
         >
-          Inside Embrace Co
+          This is Embrace Co...
         </h2>
 
         <div
