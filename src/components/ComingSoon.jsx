@@ -29,8 +29,9 @@ const CARDS = [
     id: 4,
     title: 'Confidant',
     subtitle: 'Advice',
-    image: '/coming-soon/4.webp',
+    image: '/coming-soon/4-confidant.webp',
     to: '/advice',
+    bgPosition: 'center 15%',
   },
 ]
 
