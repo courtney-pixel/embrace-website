@@ -1,5 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import Footer from '../components/Footer'
+import { IN_THE_WORKS } from '../events/inTheWorks'
 
 // Topics visitors can vote for. Each vote posts to /api/submit as an "events" submission.
 const VOTE_TOPICS = ['Investing', 'Cost of living', 'Relationships']
@@ -12,44 +14,6 @@ async function post(url, body) {
   })
   if (!res.ok) throw new Error()
 }
-
-// Events planned in outputs/events/2027-events-plan.md that have no date, venue or price yet.
-// Each takes an expression of interest, posted to /api/submit as an "events" entry with kind "interest".
-// times: the open timing question from each plan, offered as optional picks.
-const IN_THE_WORKS = [
-  {
-    id: 'vision-boards',
-    name: 'Vision boards',
-    title: 'Vision boards.',
-    line: "Magazines, scissors, glue and a few good questions. You leave with a board for the year, not a list of resolutions.",
-    meta: 'Early 2027 · about 2 hours',
-    times: ['Weeknight evening', 'Weekend afternoon'],
-  },
-  {
-    id: 'wine',
-    name: 'Wine',
-    title: 'Wine.',
-    line: "Taste a wine, say what you actually think, and order one you'll like. Without pretending.",
-    meta: 'About 2 hours · 18+',
-    times: ['Weeknight', 'Weekend'],
-  },
-  {
-    id: 'dinner-party',
-    name: 'Dinner party',
-    title: 'Dinner party.',
-    line: 'A long table, a good dinner and a guest star, ideally whoever was on the podcast that month.',
-    meta: 'Monthly',
-    times: ['Weeknight', 'Weekend'],
-  },
-  {
-    id: 'run-club',
-    name: 'Run club for beginners',
-    title: 'Run club for beginners.',
-    line: "For people who don't call themselves runners. Yet.",
-    meta: 'Weekly · free',
-    times: ['Weekday morning', 'Weekday evening', 'Weekend morning'],
-  },
-]
 
 function InterestForm({ event }) {
   const [name, setName] = useState('')
@@ -121,7 +85,7 @@ function InterestForm({ event }) {
           disabled={busy}
         />
       </div>
-      <div className="ev-eoi__times" role="group" aria-label="When suits you, optional">
+      {event.times.length > 0 && <div className="ev-eoi__times" role="group" aria-label="When suits you, optional">
         <span className="ev-eoi__q">When suits you? <em>Optional</em></span>
         {event.times.map(t => {
           const on = times.includes(t)
@@ -131,7 +95,7 @@ function InterestForm({ event }) {
             </button>
           )
         })}
-      </div>
+      </div>}
       <div className="ev-eoi__send">
         <button type="submit" className="ev-btn" disabled={busy}>
           {busy ? '...' : 'Count me in'}
@@ -144,11 +108,22 @@ function InterestForm({ event }) {
 }
 
 function InTheWorksRow({ event }) {
-  const [open, setOpen] = useState(false)
+  const { hash } = useLocation()
+  const fromLink = hash === `#${event.id}`
+  const [open, setOpen] = useState(fromLink)
   const panelId = `eoi-${event.id}`
 
+  // The homepage events section links to /events#<id>: open that event's form and bring it into view.
+  useEffect(() => {
+    if (!fromLink) return
+    setOpen(true)
+    // Deferred so it lands after the app's scroll-to-top on route change.
+    const t = setTimeout(() => document.getElementById(event.id)?.scrollIntoView({ block: 'center' }), 120)
+    return () => clearTimeout(t)
+  }, [fromLink, event.id])
+
   return (
-    <div className={`ev-row${open ? ' is-open' : ''}`}>
+    <div id={event.id} className={`ev-row${open ? ' is-open' : ''}`}>
       <div className="ev-row__top">
         <div className="ev-date">
           <span>Date</span>
@@ -157,7 +132,7 @@ function InTheWorksRow({ event }) {
         <div className="ev-main">
           <h3>{event.title}</h3>
           <p>{event.line}</p>
-          <span className="ev-when">{event.meta}</span>
+          {event.meta && <span className="ev-when">{event.meta}</span>}
         </div>
         <div className="ev-side">
           <button
@@ -183,8 +158,12 @@ function InTheWorksRow({ event }) {
 function InTheWorks() {
   return (
     <>
-      <h2 className="ev-month">In the works</h2>
-      <p className="ev-intro">No dates yet. Tell us which ones you'd come to and we'll email you when they have one.</p>
+      <h2 className="ev-works-h">
+        In the works
+        <svg className="ev-works-h__line" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M4 11 C 60 4, 120 13, 180 7 S 270 5, 296 9" />
+        </svg>
+      </h2>
       <div className="ev-list">
         {IN_THE_WORKS.map(e => <InTheWorksRow key={e.id} event={e} />)}
       </div>
