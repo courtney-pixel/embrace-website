@@ -16,8 +16,8 @@ export const EPISODES = [
     wide: '/podcast/ep02-wide.jpg',
     square: '/podcast/ep02-sq.jpg',
     alt: 'Anthony Phai recording Episode 2',
-    spotify: SHOW.spotify,
-    apple: SHOW.apple,
+    spotify: 'https://open.spotify.com/episode/46dK6bAiudGU7E0zngsfZU',
+    apple: 'https://podcasts.apple.com/us/podcast/navigating-adult-friendships/id1599584716?i=1000806154393',
     youtube: 'https://youtu.be/_aAEXT7FV6Y',
   },
   {
@@ -29,8 +29,8 @@ export const EPISODES = [
     wide: '/podcast/ep01-wide.jpg',
     square: '/podcast/ep01-sq.jpg',
     alt: 'Courtney recording Episode 1',
-    spotify: SHOW.spotify,
-    apple: SHOW.apple,
+    spotify: 'https://open.spotify.com/episode/3PstUgociVRlsUpGiuYvSo',
+    apple: 'https://podcasts.apple.com/us/podcast/the-why-behind-embrace-co/id1599584716?i=1000804823080',
     youtube: 'https://youtu.be/15AUgsRuYOU',
   },
 ]
