@@ -36,19 +36,16 @@ export default function Columns() {
           </div>
         )}
 
-        {filter === 'All' && (
-          <div className="pn-pin-wrap">
-            <Link to="/columns/positive-news" className="pn-pin">
-              <img src={photoSrc(WEEKS[0].cover.photo)} alt="" style={{ objectPosition: WEEKS[0].cover.heroPos || '50% 45%' }} />
-              <span className="pn-pin__in">
-                <span className="pn-coop pn-pin__title">positive news this week</span>
-                <span className="pn-pin__sub">updated every tuesday</span>
-              </span>
-            </Link>
-          </div>
-        )}
-
         <div className="col-grid">
+          {filter === 'All' && (
+            <Link to="/columns/positive-news" className="col-card">
+              <img src={photoSrc(WEEKS[0].cover.photo)} alt="" style={{ aspectRatio: '4/3', objectPosition: WEEKS[0].cover.pos }} />
+              <div className="col-card__in">
+                <h3>Positive news this week</h3>
+                <p>Updated every Tuesday</p>
+              </div>
+            </Link>
+          )}
           {shown.map((p, i) => (
             <Link
               key={p.slug}

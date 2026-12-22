@@ -1,38 +1,31 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import Footer from '../components/Footer'
 import ColumnsSuggestionBox from '../components/ColumnsSuggestionBox'
-import { WEEKS, TONES, photoSrc, slugOf } from '../columns/positiveNews'
+import { WEEKS, TONES, photoSrc } from '../columns/positiveNews'
 
-// Positive News: /columns/positive-news always shows the newest week in WEEKS,
-// /columns/positive-news/<week> shows an older one. Content lives in src/columns/positiveNews.js.
+// Positive News: /columns/positive-news shows the newest week in WEEKS. Older weeks are not shown,
+// and /columns/positive-news/<week> redirects here. Content lives in src/columns/positiveNews.js.
 export default function PositiveNews() {
   const { week } = useParams()
-  const current = WEEKS[0]
-  const shown = week ? WEEKS.find(w => slugOf(w) === week) : current
+  const shown = WEEKS[0]
 
-  if (!shown) return <Navigate to="/columns/positive-news" replace />
-  if (shown === current && week) return <Navigate to="/columns/positive-news" replace />
-
-  const isCurrent = shown === current
-  const past = WEEKS.filter(w => w !== shown && w !== current).slice(0, 6)
+  if (week) return <Navigate to="/columns/positive-news" replace />
 
   return (
     <>
       <main className="pn-page">
-        <header className="pn-hero">
-          <img className="pn-hero__ph" src={photoSrc(shown.cover.photo)} alt="" style={{ objectPosition: shown.cover.heroPos || '50% 45%' }} />
-          <div className="pn-hero__in">
-            <h1 className="pn-coop">{isCurrent ? 'positive news this week' : 'positive news'}</h1>
-            <p className="pn-hero__sub">{isCurrent ? 'scroll for the good stuff' : `posted ${shown.posted}`}</p>
+        <header className="col-hero">
+          <div className="col-hero__l">
+            <Link className="col-back" to="/columns">&larr; All columns</Link>
+            <div>
+              <h1>Positive news <span className="col-hl">this week</span></h1>
+              <p className="col-dek">Scroll for the good stuff</p>
+              <p className="col-date">{shown.posted}</p>
+            </div>
+            <span />
           </div>
+          <div className="col-hero__r"><img src={photoSrc(shown.cover.photo)} alt="" style={{ objectPosition: shown.cover.pos }} /></div>
         </header>
-
-        <div className="pn-meta">
-          <Link className="col-back" to={isCurrent ? '/columns' : '/columns/positive-news'}>
-            &larr; {isCurrent ? 'All columns' : "This week's good news"}
-          </Link>
-          {isCurrent && <span className="pn-meta__date">{shown.posted}</span>}
-        </div>
 
         <div className="pn-grid">
           {shown.stories.map(s => {
@@ -53,23 +46,6 @@ export default function PositiveNews() {
             )
           })}
         </div>
-
-        {past.length > 0 && (
-          <>
-            <h2 className="col-next-h">Past weeks</h2>
-            <div className="pn-past">
-              {past.map(w => (
-                <Link key={w.week} to={`/columns/positive-news/${slugOf(w)}`} className="col-card pn-past__card">
-                  <img src={photoSrc(w.cover.photo)} alt="" loading="lazy" style={{ objectPosition: w.cover.pos }} />
-                  <div className="col-card__in">
-                    <h3>{w.posted}</h3>
-                    <p>{w.stories.length} stories</p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </>
-        )}
 
         <ColumnsSuggestionBox />
       </main>
