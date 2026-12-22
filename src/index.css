@@ -2179,6 +2179,27 @@ body::before {
   .ev-eoi__fields { grid-template-columns: 1fr; }
 }
 
+/* "In the works" heading on /events: centred, with a hand-drawn red underline */
+.ev-works-h { position: relative; display: table; margin: 0 auto 2.2rem; padding-bottom: .55rem; font-family: 'League Spartan', sans-serif; font-weight: 700; font-size: clamp(1.9rem, 3.6vw, 2.7rem); line-height: 1; color: var(--blue); text-align: center; }
+.ev-works-h__line { position: absolute; left: -4%; bottom: -.35rem; width: 108%; height: .7rem; overflow: visible; }
+.ev-works-h__line path { fill: none; stroke: var(--red); stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+/* Homepage events section: same list as /events, as uniform cards */
+.ev-home { background: var(--off-white); padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(1.5rem, 3vw, 3rem); position: relative; z-index: 1; }
+.ev-home__wrap { max-width: 1400px; margin: 0 auto; padding: 0 clamp(1rem, 5vw, 5rem); }
+.ev-home__h { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.4rem; flex-wrap: wrap; color: var(--blue); }
+.ev-home__h h2 { font-family: 'League Spartan', sans-serif; font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1; }
+.ev-home__h a { color: inherit; font-family: 'Poppins', sans-serif; font-size: .85rem; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
+.ev-home__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.ev-home__grid > div { display: flex; }
+.ev-home__card { display: flex; flex-direction: column; width: 100%; background: var(--near-white); border: 1.5px solid rgba(13,0,164,.06); border-radius: 24px; padding: clamp(1.4rem, 2.5vw, 2rem); text-decoration: none; transition: background .2s, transform .2s; }
+.ev-home__card:hover { background: var(--white); transform: translateY(-3px); }
+.ev-home__card h3 { font-family: 'League Spartan', sans-serif; font-weight: 700; font-size: clamp(1.4rem, 2.2vw, 1.8rem); line-height: 1.05; color: var(--blue); margin: 0 0 .6rem; }
+.ev-home__card p { font-family: 'Poppins', sans-serif; font-size: .88rem; line-height: 1.55; color: var(--muted); }
+.ev-home__btn { align-self: flex-start; margin-top: auto; }
+.ev-home__card > :nth-last-child(2) { margin-bottom: 1.4rem; }
+@media (max-width: 900px) { .ev-home__grid { grid-template-columns: 1fr; } }
+
 /* ---- ADVICE: ask us anything chat ---- */
 
 .adv-page { background: var(--blue); color: var(--off-white); padding: calc(4.5rem + clamp(2rem, 5vw, 4rem)) clamp(1rem, 5vw, 5rem) clamp(3rem, 7vw, 6rem); }

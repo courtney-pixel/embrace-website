@@ -1,0 +1,39 @@
+import { Link } from 'react-router-dom'
+import { motion } from 'motion/react'
+import { IN_THE_WORKS } from '../events/inTheWorks'
+
+// Homepage events section. Reads the same list as the Events page (src/events/inTheWorks.js),
+// and each card links to /events#<id>, which opens that event's interest form.
+export default function EventsInTheWorks() {
+  if (!IN_THE_WORKS.length) return null
+
+  return (
+    <section className="ev-home">
+      <div className="ev-home__wrap">
+        <div className="ev-home__h">
+          <h2>Events in the works</h2>
+          <Link to="/events">All events</Link>
+        </div>
+
+        <div className="ev-home__grid">
+          {IN_THE_WORKS.map((event, i) => (
+            <motion.div
+              key={event.id}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '0px 0px -5% 0px' }}
+              transition={{ delay: i * 0.1, duration: 0.4, ease: 'easeOut' }}
+            >
+              <Link to={`/events#${event.id}`} className="ev-home__card">
+                <h3>{event.title}</h3>
+                <p>{event.line}</p>
+                {event.meta && <span className="ev-when">{event.meta}</span>}
+                <span className="ev-btn ev-home__btn">I'm interested</span>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
