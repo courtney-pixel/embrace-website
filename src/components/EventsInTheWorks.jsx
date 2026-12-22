@@ -4,7 +4,7 @@ import { IN_THE_WORKS } from '../events/inTheWorks'
 
 // Homepage events section. Reads the same list as the Events page (src/events/inTheWorks.js),
 // and each card links to /events#<id>, which opens that event's interest form.
-// Cards are cut like ticket stubs: a notch either side of the tear line, dot colour from each event's `dot`.
+// Cards are cut like ticket stubs: a notch either side of the tear line, coloured per event from `color`.
 export default function EventsInTheWorks() {
   if (!IN_THE_WORKS.length) return null
 
@@ -25,14 +25,14 @@ export default function EventsInTheWorks() {
               viewport={{ once: true, margin: '0px 0px -5% 0px' }}
               transition={{ delay: i * 0.1, duration: 0.4, ease: 'easeOut' }}
             >
-              <Link to={`/events#${event.id}`} className="ev-home__card">
+              <Link to={`/events#${event.id}`} className="ev-home__card" style={{ '--tk': event.color }}>
                 <div className="ev-home__main">
-                  <span className="ev-home__dot" style={{ background: event.dot }} />
+                  <span className="ev-home__dot" />
                   <h3>{event.title}</h3>
                 </div>
                 <div className="ev-home__stub">
                   <span className="ev-home__no">No. {String(i + 1).padStart(3, '0')}</span>
-                  <span className="ev-btn">I'm interested</span>
+                  <span className="ev-btn ev-home__btn">I'm interested</span>
                 </div>
               </Link>
             </motion.div>
