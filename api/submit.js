@@ -12,6 +12,9 @@
  *   1. Reject anything that is not a POST, answering OPTIONS preflight with 204.
  *   2. Return 200 for honeypot hits so bots cannot tell they were caught.
  *   3. Validate the form type against REQUIRED_FIELDS and check its fields.
+ *      An events entry with kind "interest" is an expression of interest in
+ *      an event in the works, and needs INTEREST_FIELDS and a valid email
+ *      instead of an idea and location.
  *   4. Insert the submission into the submissions table, then email it to the
  *      Embrace inbox via notifyNewEntry. A failed email never fails the request.
  *   5. On any database failure, email the submission instead and report 200
@@ -31,6 +34,9 @@
  *   - Unknown form type: rejected with 400 before any database call, which also
  *     keeps the submissions type check constraint from ever being hit.
  *   - Honeypot field filled: answered 200 without writing anything.
+ *   - Expression of interest: stored as type "events" with kind "interest",
+ *     so it fits the existing submissions type check with no schema change.
+ *     A non-string required field is rejected with 400 rather than crashing.
  *
  * Failure handling: missing configuration returns 500 "Server not configured".
  * A database error falls back to email and only returns 500 when that fails
@@ -46,6 +52,10 @@ const REQUIRED_FIELDS = {
   columns: ['idea'],
   events: ['idea', 'location'],
 }
+
+// Expressions of interest in an event that has no date yet (/events, "In the works").
+const INTEREST_FIELDS = ['event', 'name', 'email']
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*')
@@ -65,10 +75,17 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Invalid form type' })
   }
 
-  for (const field of REQUIRED_FIELDS[type]) {
-    if (!data[field]?.trim()) {
+  const isInterest = type === 'events' && data.kind === 'interest'
+  const required = isInterest ? INTEREST_FIELDS : REQUIRED_FIELDS[type]
+
+  for (const field of required) {
+    if (typeof data[field] !== 'string' || !data[field].trim()) {
       return res.status(400).json({ error: `${field} is required` })
     }
+  }
+
+  if (isInterest && !EMAIL_RE.test(data.email.trim())) {
+    return res.status(400).json({ error: 'Invalid email' })
   }
 
   const { SUPABASE_URL, SUPABASE_SERVICE_KEY } = process.env
