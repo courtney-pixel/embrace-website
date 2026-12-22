@@ -1,5 +1,5 @@
 // Positive News, the permanent page at /columns/positive-news. One entry per week, newest first.
-// The first entry is "this week". Older entries become the "Past weeks" archive at /columns/positive-news/<week>.
+// The first entry is "this week" and is the only one shown. Older entries stay here as a record but are not shown on the site.
 //
 // Weekly update (full steps in C:\Projects\Embrace\directives\positive_news_web.md):
 //   1. Copy the week's photos from outputs/social-mocks/happy-news/img/ into public/columns/positive-news/.
@@ -12,7 +12,7 @@
 //   outlet + date = the source line (linked to url), photo + pos = picture and crop,
 //   credit = photo credit, tone = panel colour: yellow, white, cream (or pink, retired on the carousel).
 // Fields the page ignores (title, sub, handle, preview, closer, credShadow) can be pasted in or left out.
-// Optional cover.heroPos sets the crop of the wide page header (default '50% 45%': the sky under the title, the horizon below it).
+// cover.pos sets the crop of the cover photo, used in the page header and on the Columns feed card.
 
 export const WEEKS = [
   {
