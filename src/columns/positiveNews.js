@@ -18,7 +18,7 @@ export const WEEKS = [
   {
     week: '2026-W51',
     posted: '17 Dec 2026',
-    cover: { photo: 'img/w51-cover-6.jpg', pos: '50% 50%' },
+    cover: { photo: 'img/w51-cover-6.jpg', pos: '50% 85%' },
     stories: [
       { lead: "At 81, a Cairns great-grandmother has made it to", head: 'Everest Base Camp.',
         body: "Roslyn Hansford trained for two years on the trails around Cairns, then trekked 132km up to 5,364 metres with her son-in-law and her 26-year-old granddaughter. She may now be the oldest woman ever to do it, and she says it was wonderful!",

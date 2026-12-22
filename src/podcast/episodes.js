@@ -11,7 +11,7 @@ export const EPISODES = [
     num: '03',
     title: 'Taking a break from drinking in your 20s',
     who: 'with Olivia Clare',
-    blurb: 'One glass turns into a bottle, and a board game night for two somehow needs two bottles. Courtney and Olivia Clare talk about taking a break from drinking, friends who get weird about it, and how one question from a therapist led Olivia back to work she loves.',
+    blurb: 'Courtney and Olivia Clare talk about taking a break from drinking, friends who get weird about it, and how one question from a therapist led Olivia back to work she loves.',
     short: 'Taking a break from drinking, friends who get weird about it, and finding work you love.',
     wide: '/podcast/ep03-wide.jpg',
     square: '/podcast/ep03-sq.jpg',

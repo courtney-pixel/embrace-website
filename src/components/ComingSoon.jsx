@@ -14,7 +14,7 @@ const CARDS = [
     id: 2,
     title: 'Conversation',
     subtitle: 'Podcast',
-    image: '/coming-soon/2.webp',
+    image: '/coming-soon/2-conversation.webp',
     to: '/podcast',
     bgPosition: 'center 15%',
   },

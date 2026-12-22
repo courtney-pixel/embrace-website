@@ -26,8 +26,6 @@ export default function EventsInTheWorks() {
             >
               <Link to={`/events#${event.id}`} className="ev-home__card">
                 <h3>{event.title}</h3>
-                <p>{event.line}</p>
-                {event.meta && <span className="ev-when">{event.meta}</span>}
                 <span className="ev-btn ev-home__btn">I'm interested</span>
               </Link>
             </motion.div>
