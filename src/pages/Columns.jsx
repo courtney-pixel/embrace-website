@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import Footer from '../components/Footer'
 import ColumnsSuggestionBox from '../components/ColumnsSuggestionBox'
 import { POSTS, TOPICS } from '../columns/posts'
+import { WEEKS, photoSrc } from '../columns/positiveNews'
 
 export default function Columns() {
   const [filter, setFilter] = useState('All')
@@ -32,6 +33,18 @@ export default function Columns() {
                 {t}
               </button>
             ))}
+          </div>
+        )}
+
+        {filter === 'All' && (
+          <div className="pn-pin-wrap">
+            <Link to="/columns/positive-news" className="pn-pin">
+              <img src={photoSrc(WEEKS[0].cover.photo)} alt="" style={{ objectPosition: WEEKS[0].cover.heroPos || '50% 45%' }} />
+              <span className="pn-pin__in">
+                <span className="pn-coop pn-pin__title">positive news this week</span>
+                <span className="pn-pin__sub">updated every tuesday</span>
+              </span>
+            </Link>
           </div>
         )}
 
